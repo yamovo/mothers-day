@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>母亲节快乐 💐</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #fce4ec, #f8bbd0, #f48fb1);
+            font-family: 'Georgia', '宋体', serif;
+            overflow-x: hidden;
+        }
+
+        /* Falling petals */
+        .petals {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .petal {
+            position: absolute;
+            top: -40px;
+            font-size: 24px;
+            animation: fall linear infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes fall {
+            0%   { transform: translateY(0) rotate(0deg) translateX(0); opacity: 1; }
+            25%  { transform: translateY(25vh) rotate(90deg) translateX(30px); }
+            50%  { transform: translateY(50vh) rotate(180deg) translateX(-20px); }
+            75%  { transform: translateY(75vh) rotate(270deg) translateX(25px); }
+            100% { transform: translateY(105vh) rotate(360deg) translateX(0); opacity: 0; }
+        }
+
+        /* Main content */
+        .container {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .flower-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            color: #c2185b;
+            text-shadow: 2px 2px 8px rgba(194, 24, 91, 0.2);
+            margin-bottom: 10px;
+            animation: fadeInDown 1s ease;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: #ad1457;
+            margin-bottom: 30px;
+            letter-spacing: 6px;
+            animation: fadeInDown 1s ease 0.3s both;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 40px 50px;
+            max-width: 600px;
+            box-shadow: 0 20px 60px rgba(194, 24, 91, 0.15);
+            animation: fadeInUp 1s ease 0.6s both;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 4px;
+            background: linear-gradient(90deg, #e91e63, #f48fb1, #e91e63);
+        }
+
+        .card p {
+            font-size: 1.15rem;
+            line-height: 2;
+            color: #6d4c5e;
+            margin-bottom: 15px;
+        }
+
+        .highlight {
+            color: #e91e63;
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+
+        .heart-row {
+            font-size: 2rem;
+            margin: 25px 0 10px;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        .wish-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 14px 40px;
+            background: linear-gradient(135deg, #e91e63, #f06292);
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 6px 20px rgba(233, 30, 99, 0.35);
+            font-family: inherit;
+        }
+
+        .wish-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(233, 30, 99, 0.45);
+        }
+
+        .wish-btn:active { transform: translateY(0); }
+
+        /* Confetti burst */
+        .confetti-container {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 2px;
+            animation: confettiFall 2.5s ease forwards;
+        }
+
+        @keyframes confettiFall {
+            0%   { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+
+        .footer {
+            margin-top: 40px;
+            color: #c2185b;
+            font-size: 0.9rem;
+            opacity: 0.7;
+            animation: fadeInUp 1s ease 0.9s both;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 2.2rem; }
+            .subtitle { font-size: 1.1rem; letter-spacing: 3px; }
+            .card { padding: 25px 20px; }
+            .card p { font-size: 1rem; }
+            .flower-icon { font-size: 60px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="petals" id="petals"></div>
+
+<div class="container">
+    <div class="flower-icon">🌸</div>
+    <h1>母亲节快乐</h1>
+    <div class="subtitle">Happy Mother's Day</div>
+
+    <div class="card">
+        <p>亲爱的妈妈，</p>
+        <p>感谢您无私的爱与付出，<br>您的温暖是我一生的港湾。</p>
+        <p>愿您永远 <span class="highlight">健康、美丽、快乐</span></p>
+        <div class="heart-row">💐 💕 💐</div>
+        <p>在这个特别的日子里，<br>我想对您说一声：<span class="highlight">妈妈，我爱您！</span></p>
+        <button class="wish-btn" onclick="sendWish()">送上祝福 💖</button>
+    </div>
+
+    <div class="footer">2026 母亲节 · 献给世界上最伟大的妈妈</div>
+</div>
+
+<div class="confetti-container" id="confetti"></div>
+
+<script>
+    // Create falling petals
+    const petalSymbols = ['🌸', '🌺', '💮', '🪷', '🌷', '💐', '❤️', '💗'];
+    const petalContainer = document.getElementById('petals');
+
+    function createPetal() {
+        const petal = document.createElement('div');
+        petal.className = 'petal';
+        petal.textContent = petalSymbols[Math.floor(Math.random() * petalSymbols.length)];
+        petal.style.left = Math.random() * 100 + '%';
+        petal.style.fontSize = (16 + Math.random() * 20) + 'px';
+        petal.style.animationDuration = (6 + Math.random() * 6) + 's';
+        petal.style.animationDelay = Math.random() * 2 + 's';
+        petalContainer.appendChild(petal);
+        setTimeout(() => petal.remove(), 14000);
+    }
+
+    setInterval(createPetal, 600);
+    for (let i = 0; i < 15; i++) setTimeout(createPetal, i * 200);
+
+    // Confetti burst on button click
+    function sendWish() {
+        const container = document.getElementById('confetti');
+        const colors = ['#e91e63', '#f48fb1', '#ff80ab', '#ff4081', '#f8bbd0', '#fff176', '#ce93d8'];
+
+        for (let i = 0; i < 80; i++) {
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            confetti.style.left = (30 + Math.random() * 40) + '%';
+            confetti.style.top = (10 + Math.random() * 20) + '%';
+            confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            confetti.style.width = (6 + Math.random() * 10) + 'px';
+            confetti.style.height = (6 + Math.random() * 10) + 'px';
+            confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+            confetti.style.animationDuration = (1.5 + Math.random() * 2) + 's';
+            confetti.style.animationDelay = (Math.random() * 0.5) + 's';
+            container.appendChild(confetti);
+            setTimeout(() => confetti.remove(), 4000);
+        }
+
+        // Show a sweet message
+        const messages = [
+            '妈妈辛苦了！🌹',
+            '妈妈最美！💖',
+            '永远爱妈妈！💕',
+            '妈妈节日快乐！🎉',
+            '妈妈是世界上最棒的！✨'
+        ];
+        const msg = messages[Math.floor(Math.random() * messages.length)];
+
+        const popup = document.createElement('div');
+        popup.textContent = msg;
+        Object.assign(popup.style, {
+            position: 'fixed', top: '50%', left: '50%',
+            transform: 'translate(-50%, -50%) scale(0)',
+            fontSize: '2rem', color: '#c2185b',
+            background: 'rgba(255,255,255,0.95)',
+            padding: '20px 40px', borderRadius: '20px',
+            boxShadow: '0 10px 40px rgba(194,24,91,0.3)',
+            zIndex: '200', transition: 'all 0.5s ease',
+            fontFamily: 'inherit', fontWeight: 'bold'
+        });
+        document.body.appendChild(popup);
+        requestAnimationFrame(() => {
+            popup.style.transform = 'translate(-50%, -50%) scale(1)';
+        });
+        setTimeout(() => {
+            popup.style.transform = 'translate(-50%, -50%) scale(0)';
+            popup.style.opacity = '0';
+            setTimeout(() => popup.remove(), 500);
+        }, 2000);
+    }
+</script>
+
+</body>
+</html>
